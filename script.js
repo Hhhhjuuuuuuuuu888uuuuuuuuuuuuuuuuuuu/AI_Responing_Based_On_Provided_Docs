@@ -1,7 +1,25 @@
-const fs = require('fs');
+function extract() {
+            const fileInput = document.getElementById('file');
+            const display = document.getElementById('display');
+            const file = fileInput.files[0];
 
-let fileName = 'text.pdf';
+            if (!file) {
+                display.innerText = "Please select a file.";
+                return;
+            }
 
-let read = fs.readFileSync(fileName, 'utf8');
+            const reader = new FileReader();
+            reader.onload = function () {
+                display.innerText = reader.result;
+                console.log(reader.result);
+                //Dealing with AI
+            puter.ai.chat(reader.result, { model: "gpt-5-nano" })
+            .then(response => {
+                puter.print(response);
+     });
+            };
+            reader.readAsText(file, 'utf8');
+        }
 
-console.log(read);
+    
+   
